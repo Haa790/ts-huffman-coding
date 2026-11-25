@@ -42,3 +42,10 @@ Symbols are Unicode code points, not UTF-16 code units. Iteration uses `for...of
 - `decode(bits, tree)` → original text
 
 All functions throw on invalid input rather than silently producing bad output. `encode` throws if a symbol is missing from the code map; `decode` throws on invalid bits, a truncated sequence, or a non-empty input with an empty tree.
+
+## Performance
+
+The window keeps a bounded buffer, so `push` is constant time and memory does not
+grow with the length of the stream. `peak` and `trough` are linear in the window
+size, which is the trade that keeps `push` cheap.
+
